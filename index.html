@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- MANDATORY: Declare support for both light and dark themes -->
   <meta name="color-scheme" content="light dark">
   <title>Alejandro Bravo | Full-Stack Developer Portfolio</title>
-  <meta name="description" content="Portafolio de Alejandro Bravo — Desarrollador Full-Stack con experiencia en Angular, React, React Native, TypeScript, Node.js y más.">
+  <meta name="description" content="Portfolio of Alejandro Bravo — Full-Stack Developer with experience in Angular, React, React Native, TypeScript, Node.js and more.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <!-- Favicon pixel art inline -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='2' width='12' height='12' rx='2' fill='%2300e5ff'/><text x='4' y='12' font-size='10' fill='%23111'>AB</text></svg>">
@@ -22,21 +22,38 @@
   <canvas id="stars-canvas" aria-hidden="true"></canvas>
 
   <!-- ============ NAV ============ -->
-  <nav class="pixel-nav" aria-label="Navegación principal">
+  <nav class="pixel-nav" data-i18n-aria="nav.label" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="#hero" class="nav-logo" aria-label="Inicio">
+      <a href="#hero" class="nav-logo" data-i18n-aria="nav.home" aria-label="Home">
         <span class="pixel-bracket">[</span>AB<span class="pixel-bracket">]</span>
       </a>
-      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-        <span class="hamburger-pixel"></span>
-      </button>
       <ul class="nav-links" role="list">
-        <li><a href="#about">Sobre mí</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Proyectos</a></li>
-        <li><a href="#experience">Experiencia</a></li>
-        <li><a href="#contact">Contacto</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
+      <div class="nav-actions">
+        <div class="lang-switch">
+          <button type="button" class="lang-toggle" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="lang.label" aria-label="Change language">
+            <span class="lang-code">EN</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <ul class="lang-menu" role="listbox" aria-label="Language">
+            <li role="presentation"><button type="button" role="option" data-lang="en" aria-selected="true">English</button></li>
+            <li role="presentation"><button type="button" role="option" data-lang="es" aria-selected="false">Español</button></li>
+            <li role="presentation"><button type="button" role="option" data-lang="pt" aria-selected="false">Português</button></li>
+            <li role="presentation"><button type="button" role="option" data-lang="fr" aria-selected="false">Français</button></li>
+            <li role="presentation"><button type="button" role="option" data-lang="de" aria-selected="false">Deutsch</button></li>
+            <li role="presentation"><button type="button" role="option" data-lang="ru" aria-selected="false">Русский</button></li>
+            <li role="presentation"><button type="button" role="option" data-lang="it" aria-selected="false">Italiano</button></li>
+          </ul>
+        </div>
+        <button class="nav-toggle" data-i18n-aria="nav.menu" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-pixel"></span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -80,7 +97,7 @@
       </div>
       <div class="hero-text">
         <p class="hero-greeting pixel-typewriter">
-          <span class="pixel-prompt">$</span> Hola, soy
+          <span class="pixel-prompt">$</span> <span class="greeting-text" data-i18n="hero.greeting">Hello, I'm</span>
         </p>
         <h1 class="hero-name glitch-text" data-text="Alejandro Bravo">Alejandro Bravo</h1>
         <p class="hero-role">
@@ -92,10 +109,10 @@
         </p>
         <div class="hero-cta">
           <a href="#projects" class="pixel-btn primary">
-            <span class="btn-pixel-icon">▶</span> Ver Proyectos
+            <span class="btn-pixel-icon" aria-hidden="true">▶</span> <span data-i18n="hero.projects">View Projects</span>
           </a>
           <a href="#contact" class="pixel-btn secondary">
-            <span class="btn-pixel-icon">✉</span> Contactar
+            <span class="btn-pixel-icon" aria-hidden="true">✉</span> <span data-i18n="hero.contact">Contact Me</span>
           </a>
         </div>
       </div>
@@ -127,7 +144,7 @@
   <section id="about" class="section about-section">
     <div class="container">
       <h2 class="section-title pixel-title">
-        <span class="title-deco">⬥</span> Sobre Mí <span class="title-deco">⬥</span>
+        <span class="title-deco">⬥</span> <span data-i18n="about.title">About Me</span> <span class="title-deco">⬥</span>
       </h2>
       <div class="about-grid">
         <div class="about-card pixel-card">
@@ -164,33 +181,33 @@
             </div>
           </div>
           <div class="about-text">
-            <p class="about-intro">
-              Ingeniero Informático y <strong>Desarrollador Full-Stack</strong> con
-              <strong>4+ años de experiencia</strong> construyendo interfaces robustas y
-              soluciones completas de software.
+            <p class="about-intro" data-i18n="about.p1">
+              Computer Engineer and <strong>Full-Stack Developer</strong> with
+              <strong>4+ years of experience</strong> building robust interfaces and
+              complete software solutions.
             </p>
-            <p>
-              Graduado de la <strong>Universidad de Oriente</strong> (Santiago de Cuba, 2022),
-              me especializo en el ecosistema Angular/TypeScript para el frontend, con sólido
-              conocimiento en Node.js, Express y bases de datos relacionales y NoSQL para el backend.
+            <p data-i18n="about.p2">
+              Graduated from <strong>Universidad de Oriente</strong> (Santiago de Cuba, 2022).
+              I specialize in the Angular/TypeScript ecosystem on the frontend, with solid
+              knowledge of Node.js, Express and relational and NoSQL databases on the backend.
             </p>
-            <p>
-              Me apasiona escribir código limpio, implementar patrones de diseño, y construir
-              aplicaciones escalables con pruebas unitarias rigurosas. Siempre en búsqueda de
-              aprender nuevas tecnologías y mejorar continuamente.
+            <p data-i18n="about.p3">
+              I love writing clean code, applying design patterns and building scalable
+              applications with rigorous unit testing. Always looking to learn new
+              technologies and keep improving.
             </p>
             <div class="about-stats">
               <div class="stat-item pixel-stat">
                 <span class="stat-number">4+</span>
-                <span class="stat-label">Años Exp.</span>
+                <span class="stat-label" data-i18n="about.stat1">Years Exp.</span>
               </div>
               <div class="stat-item pixel-stat">
                 <span class="stat-number">10+</span>
-                <span class="stat-label">Proyectos</span>
+                <span class="stat-label" data-i18n="about.stat2">Projects</span>
               </div>
               <div class="stat-item pixel-stat">
                 <span class="stat-number">∞</span>
-                <span class="stat-label">Commits</span>
+                <span class="stat-label" data-i18n="about.stat3">Commits</span>
               </div>
             </div>
           </div>
@@ -203,13 +220,13 @@
   <section id="skills" class="section skills-section">
     <div class="container">
       <h2 class="section-title pixel-title">
-        <span class="title-deco">⬥</span> Habilidades Técnicas <span class="title-deco">⬥</span>
+        <span class="title-deco">⬥</span> <span data-i18n="skills.title">Technical Skills</span> <span class="title-deco">⬥</span>
       </h2>
       <div class="skills-grid">
         <!-- Frontend -->
         <div class="skill-category pixel-card" data-category="frontend">
           <div class="category-header">
-            <span class="category-icon">🎮</span>
+            <span class="category-icon" aria-hidden="true">🎮</span>
             <h3>&lt;Frontend/&gt;</h3>
           </div>
           <div class="skill-bars">
@@ -259,7 +276,7 @@
         <!-- Backend -->
         <div class="skill-category pixel-card" data-category="backend">
           <div class="category-header">
-            <span class="category-icon">⚙️</span>
+            <span class="category-icon" aria-hidden="true">⚙️</span>
             <h3>{Backend}</h3>
           </div>
           <div class="skill-bars">
@@ -293,8 +310,8 @@
         <!-- Tools & Methods -->
         <div class="skill-category pixel-card" data-category="tools">
           <div class="category-header">
-            <span class="category-icon">🛠️</span>
-            <h3>Herramientas & Métodos</h3>
+            <span class="category-icon" aria-hidden="true">🛠️</span>
+            <h3 data-i18n="skills.tools">Tools & Methods</h3>
           </div>
           <div class="skill-tags">
             <span class="pixel-tag">Git</span>
@@ -305,11 +322,11 @@
             <span class="pixel-tag">OpenCode</span>
             <span class="pixel-tag">Claude Code</span>
             <span class="pixel-tag">Antigravity</span>
-            <span class="pixel-tag">Uso y Dominio de IA</span>
-            <span class="pixel-tag">Desarrollo Ágil</span>
-            <span class="pixel-tag">Pruebas Unitarias</span>
+            <span class="pixel-tag" data-i18n="skills.ai">AI Proficiency</span>
+            <span class="pixel-tag" data-i18n="skills.agile">Agile Development</span>
+            <span class="pixel-tag" data-i18n="skills.testing">Unit Testing</span>
             <span class="pixel-tag">Akita (State Mgmt)</span>
-            <span class="pixel-tag">Patrones de Diseño</span>
+            <span class="pixel-tag" data-i18n="skills.patterns">Design Patterns</span>
             <span class="pixel-tag">CI/CD</span>
             <span class="pixel-tag">Docker</span>
             <span class="pixel-tag">Linux</span>
@@ -323,7 +340,7 @@
   <section id="projects" class="section projects-section">
     <div class="container">
       <h2 class="section-title pixel-title">
-        <span class="title-deco">⬥</span> Proyectos <span class="title-deco">⬥</span>
+        <span class="title-deco">⬥</span> <span data-i18n="projects.title">Projects</span> <span class="title-deco">⬥</span>
       </h2>
       <div class="projects-grid">
         <!-- Project 1 -->
@@ -347,8 +364,8 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-name">📊 Dashboard Analytics</h3>
-            <p class="project-desc">Panel de administración con gráficos interactivos, gestión de usuarios y reportes en tiempo real.</p>
+            <h3 class="project-name" data-i18n="projects.p1.name">📊 Analytics Dashboard</h3>
+            <p class="project-desc" data-i18n="projects.p1.desc">Admin panel with interactive charts, user management and real-time reports.</p>
             <div class="project-tech">
               <span class="pixel-tag small">Angular</span>
               <span class="pixel-tag small">TypeScript</span>
@@ -357,8 +374,8 @@
               <span class="pixel-tag small">PostgreSQL</span>
             </div>
             <div class="project-links">
-              <a href="#" class="pixel-btn small" aria-label="Ver demo de Dashboard Analytics">▶ Demo</a>
-              <a href="#" class="pixel-btn small outline" aria-label="Ver código de Dashboard Analytics">{ } Código</a>
+              <a href="#" class="pixel-btn small" data-i18n-aria="projects.p1.demoAria" aria-label="View Analytics Dashboard demo"><span aria-hidden="true">▶</span> <span data-i18n="projects.demo">Demo</span></a>
+              <a href="#" class="pixel-btn small outline" data-i18n-aria="projects.p1.codeAria" aria-label="View Analytics Dashboard code"><span aria-hidden="true">{ }</span> <span data-i18n="projects.code">Code</span></a>
             </div>
           </div>
         </article>
@@ -388,8 +405,8 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-name">🛒 E-Commerce Platform</h3>
-            <p class="project-desc">Tienda online full-stack con carrito, pagos, panel de admin y gestión de inventario.</p>
+            <h3 class="project-name" data-i18n="projects.p2.name">🛒 E-Commerce Platform</h3>
+            <p class="project-desc" data-i18n="projects.p2.desc">Full-stack online store with cart, payments, admin panel and inventory management.</p>
             <div class="project-tech">
               <span class="pixel-tag small">Angular</span>
               <span class="pixel-tag small">SASS</span>
@@ -398,8 +415,8 @@
               <span class="pixel-tag small">Stripe</span>
             </div>
             <div class="project-links">
-              <a href="#" class="pixel-btn small" aria-label="Ver demo de E-Commerce">▶ Demo</a>
-              <a href="#" class="pixel-btn small outline" aria-label="Ver código de E-Commerce">{ } Código</a>
+              <a href="#" class="pixel-btn small" data-i18n-aria="projects.p2.demoAria" aria-label="View E-Commerce Platform demo"><span aria-hidden="true">▶</span> <span data-i18n="projects.demo">Demo</span></a>
+              <a href="#" class="pixel-btn small outline" data-i18n-aria="projects.p2.codeAria" aria-label="View E-Commerce Platform code"><span aria-hidden="true">{ }</span> <span data-i18n="projects.code">Code</span></a>
             </div>
           </div>
         </article>
@@ -427,8 +444,8 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-name">💬 Real-Time Chat App</h3>
-            <p class="project-desc">Aplicación de chat en tiempo real con WebSockets, salas, notificaciones y emojis.</p>
+            <h3 class="project-name" data-i18n="projects.p3.name">💬 Real-Time Chat App</h3>
+            <p class="project-desc" data-i18n="projects.p3.desc">Real-time chat application with WebSockets, rooms, notifications and emojis.</p>
             <div class="project-tech">
               <span class="pixel-tag small">Angular</span>
               <span class="pixel-tag small">Socket.io</span>
@@ -436,8 +453,8 @@
               <span class="pixel-tag small">MongoDB</span>
             </div>
             <div class="project-links">
-              <a href="#" class="pixel-btn small" aria-label="Ver demo de Chat App">▶ Demo</a>
-              <a href="#" class="pixel-btn small outline" aria-label="Ver código de Chat App">{ } Código</a>
+              <a href="#" class="pixel-btn small" data-i18n-aria="projects.p3.demoAria" aria-label="View chat app demo"><span aria-hidden="true">▶</span> <span data-i18n="projects.demo">Demo</span></a>
+              <a href="#" class="pixel-btn small outline" data-i18n-aria="projects.p3.codeAria" aria-label="View chat app code"><span aria-hidden="true">{ }</span> <span data-i18n="projects.code">Code</span></a>
             </div>
           </div>
         </article>
@@ -471,8 +488,8 @@
             </div>
           </div>
           <div class="project-info">
-            <h3 class="project-name">🔗 REST API Hub</h3>
-            <p class="project-desc">API RESTful documentada con autenticación JWT, rate limiting, validación y tests automatizados.</p>
+            <h3 class="project-name" data-i18n="projects.p4.name">🔗 REST API Hub</h3>
+            <p class="project-desc" data-i18n="projects.p4.desc">Documented RESTful API with JWT authentication, rate limiting, validation and automated tests.</p>
             <div class="project-tech">
               <span class="pixel-tag small">Node.js</span>
               <span class="pixel-tag small">Express</span>
@@ -481,8 +498,8 @@
               <span class="pixel-tag small">Swagger</span>
             </div>
             <div class="project-links">
-              <a href="#" class="pixel-btn small" aria-label="Ver docs de REST API">📄 Docs</a>
-              <a href="#" class="pixel-btn small outline" aria-label="Ver código de REST API">{ } Código</a>
+              <a href="#" class="pixel-btn small" data-i18n-aria="projects.p4.demoAria" aria-label="View REST API docs"><span aria-hidden="true">📄</span> <span data-i18n="projects.docs">Docs</span></a>
+              <a href="#" class="pixel-btn small outline" data-i18n-aria="projects.p4.codeAria" aria-label="View REST API code"><span aria-hidden="true">{ }</span> <span data-i18n="projects.code">Code</span></a>
             </div>
           </div>
         </article>
@@ -494,44 +511,44 @@
   <section id="experience" class="section experience-section">
     <div class="container">
       <h2 class="section-title pixel-title">
-        <span class="title-deco">⬥</span> Experiencia & Educación <span class="title-deco">⬥</span>
+        <span class="title-deco">⬥</span> <span data-i18n="exp.title">Experience & Education</span> <span class="title-deco">⬥</span>
       </h2>
       <div class="timeline">
         <div class="timeline-item pixel-card">
           <div class="timeline-marker">
-            <span class="marker-icon">💼</span>
+            <span class="marker-icon" aria-hidden="true">💼</span>
           </div>
           <div class="timeline-content">
             <div class="timeline-header">
-              <h3>Desarrollador Front-end</h3>
+              <h3 data-i18n="exp.job.title">Front-end Developer</h3>
               <span class="timeline-company pixel-tag">Datys</span>
             </div>
-            <span class="timeline-date">Diciembre 2022 — Presente</span>
-            <span class="timeline-location">📍 Santiago de Cuba, Cuba</span>
+            <span class="timeline-date" data-i18n="exp.job.date">December 2022 — Present</span>
+            <span class="timeline-location" data-i18n="exp.job.location">📍 Santiago de Cuba, Cuba</span>
             <ul class="timeline-details">
-              <li>Desarrollo, mantenimiento y optimización de interfaces de usuario con Angular, HTML, CSS, SASS, JavaScript y TypeScript.</li>
-              <li>Implementación de nuevas funcionalidades y componentes reutilizables.</li>
-              <li>Gestión del estado con Akita, garantizando experiencia consistente multiplataforma.</li>
-              <li>Aplicación de TailwindCSS y Bootstrap para diseño responsivo.</li>
-              <li>Colaboración con equipos de diseño y back-end para traducir requisitos de negocio en soluciones técnicas.</li>
-              <li>Ejecución rigurosa de pruebas unitarias y resolución eficiente de errores.</li>
-              <li>Implementación de patrones de diseño y control de versiones con Git/GitHub.</li>
+              <li data-i18n="exp.job.li1">Development, maintenance and optimization of user interfaces with Angular, HTML, CSS, SASS, JavaScript and TypeScript.</li>
+              <li data-i18n="exp.job.li2">Implementation of new features and reusable components.</li>
+              <li data-i18n="exp.job.li3">State management with Akita, ensuring a consistent cross-platform experience.</li>
+              <li data-i18n="exp.job.li4">Application of TailwindCSS and Bootstrap for responsive design.</li>
+              <li data-i18n="exp.job.li5">Collaboration with design and back-end teams to turn business requirements into technical solutions.</li>
+              <li data-i18n="exp.job.li6">Rigorous unit testing and efficient bug resolution.</li>
+              <li data-i18n="exp.job.li7">Implementation of design patterns and version control with Git/GitHub.</li>
             </ul>
           </div>
         </div>
 
         <div class="timeline-item pixel-card">
           <div class="timeline-marker">
-            <span class="marker-icon">🎓</span>
+            <span class="marker-icon" aria-hidden="true">🎓</span>
           </div>
           <div class="timeline-content">
             <div class="timeline-header">
-              <h3>Ingeniero Informático</h3>
+              <h3 data-i18n="exp.edu.title">Computer Engineering</h3>
               <span class="timeline-company pixel-tag">Universidad de Oriente</span>
             </div>
-            <span class="timeline-date">Graduado: 2022</span>
-            <span class="timeline-location">📍 Santiago de Cuba, Cuba</span>
-            <p class="timeline-summary">Formación integral en ingeniería de software, algoritmos, estructuras de datos, bases de datos, redes y arquitectura de sistemas.</p>
+            <span class="timeline-date" data-i18n="exp.edu.date">Graduated: 2022</span>
+            <span class="timeline-location" data-i18n="exp.job.location">📍 Santiago de Cuba, Cuba</span>
+            <p class="timeline-summary" data-i18n="exp.edu.summary">Comprehensive training in software engineering, algorithms, data structures, databases, networking and systems architecture.</p>
           </div>
         </div>
       </div>
@@ -542,7 +559,7 @@
   <section id="contact" class="section contact-section">
     <div class="container">
       <h2 class="section-title pixel-title">
-        <span class="title-deco">⬥</span> Contacto <span class="title-deco">⬥</span>
+        <span class="title-deco">⬥</span> <span data-i18n="contact.title">Contact</span> <span class="title-deco">⬥</span>
       </h2>
       <div class="contact-grid">
         <div class="contact-terminal pixel-card">
@@ -555,33 +572,33 @@
           <div class="terminal-body">
             <p><span class="t-prompt">$</span> <span class="t-cmd">echo $CONTACT_INFO</span></p>
             <p class="t-output">&nbsp;</p>
-            <p class="t-output">📧 Email: <a href="mailto:ivarviking77@icloud.com">ivarviking77@icloud.com</a></p>
-            <p class="t-output">📱 Phone: <a href="tel:+5354080057">+53 54080057</a></p>
-            <p class="t-output">💼 LinkedIn: <a href="https://www.linkedin.com/in/alejandro-bravo-293578268" target="_blank" rel="noopener">alejandro-bravo</a></p>
-            <p class="t-output">🐙 GitHub: <a href="https://github.com/alejandrobravo" target="_blank" rel="noopener">alejandrobravo</a></p>
+            <p class="t-output"><span data-i18n="contact.email">📧 Email:</span> <a href="mailto:ivarviking77@icloud.com">ivarviking77@icloud.com</a></p>
+            <p class="t-output"><span data-i18n="contact.phone">📱 Phone:</span> <a href="tel:+5354080057">+53 54080057</a></p>
+            <p class="t-output"><span data-i18n="contact.linkedin">💼 LinkedIn:</span> <a href="https://www.linkedin.com/in/alejandro-bravo-293578268" target="_blank" rel="noopener">alejandro-bravo</a></p>
+            <p class="t-output"><span data-i18n="contact.github">🐙 GitHub:</span> <a href="https://github.com/alejandrobravo" target="_blank" rel="noopener">alejandrobravo</a></p>
             <p class="t-output">&nbsp;</p>
-            <p><span class="t-prompt">$</span> <span class="t-cmd">echo "¡Hablemos!"</span></p>
-            <p class="t-output">¡Hablemos! 🚀</p>
+            <p><span class="t-prompt">$</span> <span class="t-cmd">echo "Let's talk!"</span></p>
+            <p class="t-output" data-i18n="contact.talkOut">Let's talk! 🚀</p>
             <p><span class="t-prompt">$</span> <span class="t-cursor pixel-blink">_</span></p>
           </div>
         </div>
 
         <form class="contact-form pixel-card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <h3 class="form-title">📨 Enviar Mensaje</h3>
+          <h3 class="form-title" data-i18n="form.title">📨 Send Message</h3>
           <div class="form-group">
-            <label for="name" class="pixel-label">Nombre:</label>
-            <input type="text" id="name" name="name" required class="pixel-input" autocomplete="name" placeholder="Tu nombre...">
+            <label for="name" class="pixel-label" data-i18n="form.name">Name:</label>
+            <input type="text" id="name" name="name" required class="pixel-input" autocomplete="name" data-i18n-placeholder="form.namePh" placeholder="Your name...">
           </div>
           <div class="form-group">
-            <label for="email" class="pixel-label">Email:</label>
-            <input type="email" id="email" name="email" required class="pixel-input" autocomplete="email" placeholder="tu@email.com">
+            <label for="email" class="pixel-label" data-i18n="form.email">Email:</label>
+            <input type="email" id="email" name="email" required class="pixel-input" autocomplete="email" data-i18n-placeholder="form.emailPh" placeholder="you@email.com">
           </div>
           <div class="form-group">
-            <label for="message" class="pixel-label">Mensaje:</label>
-            <textarea id="message" name="message" required class="pixel-input pixel-textarea" rows="5" placeholder="Escribe tu mensaje..."></textarea>
+            <label for="message" class="pixel-label" data-i18n="form.message">Message:</label>
+            <textarea id="message" name="message" required class="pixel-input pixel-textarea" rows="5" data-i18n-placeholder="form.messagePh" placeholder="Write your message..."></textarea>
           </div>
           <button type="submit" class="pixel-btn primary full-width">
-            <span class="btn-pixel-icon">▶</span> Enviar Mensaje
+            <span class="btn-pixel-icon" aria-hidden="true">▶</span> <span data-i18n="form.submit">Send Message</span>
           </button>
         </form>
       </div>
@@ -594,18 +611,19 @@
       <div class="footer-content">
         <div class="footer-brand">
           <span class="pixel-bracket">[</span>AB<span class="pixel-bracket">]</span>
-          <span class="footer-tagline">Crafted with pixels & passion</span>
+          <span class="footer-tagline" data-i18n="footer.tagline">Crafted with pixels &amp; passion</span>
         </div>
         <div class="footer-links">
           <a href="mailto:ivarviking77@icloud.com" aria-label="Email">📧</a>
           <a href="https://www.linkedin.com/in/alejandro-bravo-293578268" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
           <a href="https://github.com/alejandrobravo" target="_blank" rel="noopener" aria-label="GitHub">🐙</a>
         </div>
-        <p class="footer-copy">© 2024 Alejandro Bravo — Todos los derechos reservados</p>
+        <p class="footer-copy" data-i18n="footer.copy">© 2024 Alejandro Bravo — All rights reserved</p>
       </div>
     </div>
   </footer>
 
+  <script src="i18n.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

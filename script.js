@@ -208,27 +208,99 @@ document.addEventListener('DOMContentLoaded', () => {
     skillBars.forEach(bar => barObserver.observe(bar));
   }
 
-  // ---- TYPEWRITER EFFECT FOR HERO GREETING ----
-  if (!isReducedMotion()) {
-    const greeting = document.querySelector('.pixel-typewriter');
-    if (greeting) {
-      const text = greeting.textContent;
-      greeting.textContent = '';
-      greeting.style.visibility = 'visible';
-      let i = 0;
+  // ---- LANGUAGE SWITCHER / I18N ----
+  const langSwitch = document.querySelector('.lang-switch');
+  const langToggle = document.querySelector('.lang-toggle');
+  const langMenu = document.querySelector('.lang-menu');
+  const langCode = document.querySelector('.lang-code');
+  const greetingText = document.querySelector('.greeting-text');
+  let typeTimer;
 
-      function typeWriter() {
-        if (i < text.length) {
-          greeting.textContent += text.charAt(i);
-          i++;
-          setTimeout(typeWriter, 80);
-        }
-      }
-
-      // Start after a small delay
-      setTimeout(typeWriter, 500);
+  function runTypewriter() {
+    if (!greetingText) return;
+    const text = greetingText.textContent;
+    clearTimeout(typeTimer);
+    if (isReducedMotion()) {
+      greetingText.textContent = text;
+      return;
     }
+    greetingText.textContent = '';
+    let i = 0;
+    (function type() {
+      if (i < text.length) {
+        greetingText.textContent += text.charAt(i);
+        i++;
+        typeTimer = setTimeout(type, 80);
+      }
+    })();
   }
+
+  function applyLanguage(lang) {
+    if (!window.I18N) return;
+    const dict = window.I18N[lang] || window.I18N.en;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const value = dict[el.getAttribute('data-i18n')];
+      if (value != null) el.innerHTML = value;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const value = dict[el.getAttribute('data-i18n-placeholder')];
+      if (value != null) el.setAttribute('placeholder', value);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const value = dict[el.getAttribute('data-i18n-aria')];
+      if (value != null) el.setAttribute('aria-label', value);
+    });
+
+    document.title = dict['meta.title'];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', dict['meta.description']);
+
+    if (langCode) langCode.textContent = lang.toUpperCase();
+    if (langMenu) {
+      langMenu.querySelectorAll('[data-lang]').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.getAttribute('data-lang') === lang));
+      });
+    }
+
+    try { localStorage.setItem('portfolio-lang', lang); } catch (e) { /* storage blocked */ }
+    runTypewriter();
+  }
+
+  function closeLangMenu() {
+    if (!langMenu || !langToggle) return;
+    langMenu.classList.remove('open');
+    langToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  if (langSwitch && langToggle && langMenu) {
+    langToggle.addEventListener('click', () => {
+      const isOpen = langMenu.classList.toggle('open');
+      langToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    langMenu.addEventListener('click', (e) => {
+      const option = e.target.closest('[data-lang]');
+      if (!option) return;
+      applyLanguage(option.getAttribute('data-lang'));
+      closeLangMenu();
+      langToggle.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langSwitch.contains(e.target)) closeLangMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+  }
+
+  let savedLang = 'en';
+  try { savedLang = localStorage.getItem('portfolio-lang') || 'en'; } catch (e) { /* storage blocked */ }
+  if (!window.I18N || !window.I18N[savedLang]) savedLang = 'en';
+  applyLanguage(savedLang);
 
   // ---- PARALLAX TILT ON CARDS (subtle, mouse-based) ----
   if (!isReducedMotion() && window.matchMedia('(hover: hover)').matches) {
@@ -254,8 +326,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- CONSOLE EASTER EGG ----
   console.log(
     '%c[AB] %cAlejandro Bravo %c— Full-Stack Developer\n' +
-    '%c¡Gracias por explorar mi portafolio! 🚀\n' +
-    'Si te gustó el estilo pixel art, ¡hablemos!',
+    '%cThanks for exploring my portfolio! 🚀\n' +
+    'If you like the pixel art style, let\'s talk!',
     'color: #00e5ff; font-size: 20px; font-weight: bold;',
     'color: #76ff03; font-size: 20px;',
     'color: #ff6090; font-size: 14px;',
