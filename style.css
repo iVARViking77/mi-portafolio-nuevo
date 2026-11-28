@@ -887,6 +887,20 @@ img, svg { display: block; max-inline-size: 100%; block-size: auto; }
   background: rgba(255, 215, 64, 0.15);
 }
 
+[data-category="mobile"] .category-header {
+  border-color: var(--color-accent);
+}
+[data-category="mobile"] .category-header h3 { color: var(--color-accent); }
+[data-category="mobile"] .pixel-bar-fill { background: var(--color-accent) !important; }
+[data-category="mobile"] .pixel-tag {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+[data-category="mobile"] .pixel-tag:hover {
+  background: rgba(118, 255, 3, 0.15);
+  box-shadow: 2px 2px 0 rgba(118, 255, 3, 0.3);
+}
+
 /* ---- PROJECTS ---- */
 .projects-section {
   background:
@@ -1216,6 +1230,57 @@ img, svg { display: block; max-inline-size: 100%; block-size: auto; }
 .pixel-textarea {
   resize: vertical;
   min-block-size: 100px;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.pixel-btn.primary:disabled:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* ---- TOASTS ---- */
+.toast-container {
+  position: fixed;
+  inset-block-start: var(--space-md);
+  inset-inline-end: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.pixel-toast {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1.6;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: var(--pixel-border) solid var(--color-accent);
+  color: var(--color-text);
+  box-shadow: 4px 4px 0 rgba(118, 255, 3, 0.3);
+  max-inline-size: min(320px, calc(100vw - 2 * var(--space-md)));
+}
+
+.pixel-toast.error {
+  border-color: var(--color-secondary);
+  box-shadow: 4px 4px 0 rgba(255, 96, 144, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-toast {
+    animation: toast-in 0.25s steps(3, end);
+  }
+}
+
+@keyframes toast-in {
+  from { transform: translateX(120%); }
+  to { transform: translateX(0); }
 }
 
 /* ---- FOOTER ---- */

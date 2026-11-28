@@ -302,6 +302,63 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!window.I18N || !window.I18N[savedLang]) savedLang = 'en';
   applyLanguage(savedLang);
 
+  // ---- CONTACT FORM (Formspree, no page reload) ----
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn.querySelector('[data-i18n="form.submit"]');
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const toastBox = document.getElementById('toast-container');
+
+    const t = key => {
+      const dict = (window.I18N && window.I18N[document.documentElement.lang]) || (window.I18N && window.I18N.en) || {};
+      return dict[key] || key;
+    };
+
+    const isValid = () => {
+      const name = contactForm.elements.name.value.trim();
+      const email = contactForm.elements.email.value.trim();
+      const message = contactForm.elements.message.value.trim();
+      return name !== '' && message !== '' && emailPattern.test(email);
+    };
+
+    const syncSubmit = () => { submitBtn.disabled = !isValid(); };
+    contactForm.querySelectorAll('input, textarea').forEach(f => f.addEventListener('input', syncSubmit));
+    syncSubmit();
+
+    function showToast(message, type) {
+      const toast = document.createElement('div');
+      toast.className = `pixel-toast ${type}`;
+      toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+      toast.textContent = message;
+      toastBox.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isValid()) return;
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = t('form.sending');
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        contactForm.reset();
+        showToast(t('form.success'), 'success');
+      } catch (err) {
+        showToast(t('form.error'), 'error');
+      } finally {
+        submitLabel.textContent = t('form.submit');
+        syncSubmit();
+      }
+    });
+  }
+
   // ---- PARALLAX TILT ON CARDS (subtle, mouse-based) ----
   if (!isReducedMotion() && window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.project-card').forEach(card => {
