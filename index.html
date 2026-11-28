@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- MANDATORY: Declare support for both light and dark themes -->
+  <meta name="color-scheme" content="light dark">
+  <title>Alejandro Bravo | Full-Stack Developer Portfolio</title>
+  <meta name="description" content="Portafolio de Alejandro Bravo — Desarrollador Full-Stack con experiencia en Angular, React, React Native, TypeScript, Node.js y más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Favicon pixel art inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='2' y='2' width='12' height='12' rx='2' fill='%2300e5ff'/><text x='4' y='12' font-size='10' fill='%23111'>AB</text></svg>">
+</head>
+<body>
+  <!-- ============ PIXEL CURSOR ============ -->
+  <div id="pixel-cursor" aria-hidden="true"></div>
+
+  <!-- ============ STARS BACKGROUND ============ -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAV ============ -->
+  <nav class="pixel-nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Inicio">
+        <span class="pixel-bracket">[</span>AB<span class="pixel-bracket">]</span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span class="hamburger-pixel"></span>
+      </button>
+      <ul class="nav-links" role="list">
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Proyectos</a></li>
+        <li><a href="#experience">Experiencia</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="hero-section">
+    <div class="hero-content">
+      <div class="hero-pixel-avatar" aria-hidden="true">
+        <!-- Pixel art character SVG -->
+        <svg viewBox="0 0 32 32" width="128" height="128" class="pixel-avatar-svg">
+          <!-- Hair -->
+          <rect x="10" y="4" width="12" height="4" fill="#3a2a1a"/>
+          <rect x="8" y="6" width="16" height="2" fill="#3a2a1a"/>
+          <!-- Face -->
+          <rect x="10" y="8" width="12" height="8" fill="#f5c5a3"/>
+          <rect x="8" y="10" width="2" height="4" fill="#f5c5a3"/>
+          <rect x="22" y="10" width="2" height="4" fill="#f5c5a3"/>
+          <!-- Eyes -->
+          <rect x="12" y="10" width="2" height="2" fill="#222"/>
+          <rect x="18" y="10" width="2" height="2" fill="#222"/>
+          <!-- Mouth -->
+          <rect x="14" y="14" width="4" height="1" fill="#c47a5a"/>
+          <!-- Shirt -->
+          <rect x="8" y="16" width="16" height="8" fill="#00e5ff"/>
+          <rect x="6" y="18" width="2" height="6" fill="#00e5ff"/>
+          <rect x="24" y="18" width="2" height="6" fill="#00e5ff"/>
+          <!-- Code symbol on shirt -->
+          <rect x="12" y="18" width="2" height="1" fill="#111"/>
+          <rect x="11" y="19" width="1" height="1" fill="#111"/>
+          <rect x="12" y="20" width="2" height="1" fill="#111"/>
+          <rect x="18" y="18" width="2" height="1" fill="#111"/>
+          <rect x="20" y="19" width="1" height="1" fill="#111"/>
+          <rect x="18" y="20" width="2" height="1" fill="#111"/>
+          <rect x="14" y="19" width="4" height="1" fill="#111"/>
+          <!-- Pants -->
+          <rect x="10" y="24" width="5" height="4" fill="#2a3a5c"/>
+          <rect x="17" y="24" width="5" height="4" fill="#2a3a5c"/>
+          <!-- Shoes -->
+          <rect x="8" y="28" width="6" height="2" fill="#444"/>
+          <rect x="18" y="28" width="6" height="2" fill="#444"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <p class="hero-greeting pixel-typewriter">
+          <span class="pixel-prompt">$</span> Hola, soy
+        </p>
+        <h1 class="hero-name glitch-text" data-text="Alejandro Bravo">Alejandro Bravo</h1>
+        <p class="hero-role">
+          <span class="role-tag frontend">&lt;Frontend/&gt;</span>
+          <span class="role-divider pixel-blink">|</span>
+          <span class="role-tag backend">{Backend}</span>
+          <span class="role-divider pixel-blink">|</span>
+          <span class="role-tag fullstack">Full-Stack Developer</span>
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="pixel-btn primary">
+            <span class="btn-pixel-icon">▶</span> Ver Proyectos
+          </a>
+          <a href="#contact" class="pixel-btn secondary">
+            <span class="btn-pixel-icon">✉</span> Contactar
+          </a>
+        </div>
+      </div>
+      <div class="hero-terminal" aria-hidden="true">
+        <div class="terminal-header">
+          <span class="terminal-dot red"></span>
+          <span class="terminal-dot yellow"></span>
+          <span class="terminal-dot green"></span>
+          <span class="terminal-title">alejandro@dev ~ </span>
+        </div>
+        <div class="terminal-body">
+          <p><span class="t-prompt">$</span> <span class="t-cmd">cat skills.json</span></p>
+          <p class="t-output">{</p>
+          <p class="t-output">&nbsp;&nbsp;"frontend": ["Angular", "React"],</p>
+          <p class="t-output">&nbsp;&nbsp;"mobile": ["React Native"],</p>
+          <p class="t-output">&nbsp;&nbsp;"backend": ["Node.js", "Express"],</p>
+          <p class="t-output">&nbsp;&nbsp;"tools": ["Claude Code", "Antigravity"]</p>
+          <p class="t-output">}</p>
+          <p><span class="t-prompt">$</span> <span class="t-cursor pixel-blink">_</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator pixel-bounce" aria-hidden="true">
+      <span>▼ SCROLL ▼</span>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <h2 class="section-title pixel-title">
+        <span class="title-deco">⬥</span> Sobre Mí <span class="title-deco">⬥</span>
+      </h2>
+      <div class="about-grid">
+        <div class="about-card pixel-card">
+          <div class="about-pixel-portrait" aria-hidden="true">
+            <div class="pixel-frame">
+              <svg viewBox="0 0 48 48" width="160" height="160" class="portrait-svg">
+                <!-- More detailed pixel portrait -->
+                <rect x="14" y="4" width="20" height="6" fill="#3a2a1a"/>
+                <rect x="12" y="8" width="24" height="4" fill="#3a2a1a"/>
+                <rect x="14" y="10" width="20" height="14" fill="#f5c5a3"/>
+                <rect x="12" y="14" width="2" height="6" fill="#f5c5a3"/>
+                <rect x="34" y="14" width="2" height="6" fill="#f5c5a3"/>
+                <!-- Glasses -->
+                <rect x="16" y="14" width="6" height="4" fill="none" stroke="#555" stroke-width="1"/>
+                <rect x="26" y="14" width="6" height="4" fill="none" stroke="#555" stroke-width="1"/>
+                <rect x="22" y="15" width="4" height="1" fill="#555"/>
+                <!-- Eyes -->
+                <rect x="18" y="15" width="2" height="2" fill="#222"/>
+                <rect x="28" y="15" width="2" height="2" fill="#222"/>
+                <!-- Smile -->
+                <rect x="20" y="21" width="8" height="1" fill="#c47a5a"/>
+                <rect x="19" y="20" width="1" height="1" fill="#c47a5a"/>
+                <rect x="28" y="20" width="1" height="1" fill="#c47a5a"/>
+                <!-- Hoodie -->
+                <rect x="12" y="24" width="24" height="12" fill="#00e5ff"/>
+                <rect x="8" y="28" width="4" height="8" fill="#00e5ff"/>
+                <rect x="36" y="28" width="4" height="8" fill="#00e5ff"/>
+                <rect x="20" y="26" width="8" height="2" fill="#00c4d9"/>
+                <!-- Laptop -->
+                <rect x="14" y="36" width="20" height="2" fill="#666"/>
+                <rect x="16" y="34" width="16" height="2" fill="#888"/>
+                <rect x="18" y="34" width="12" height="1" fill="#00ff88"/>
+              </svg>
+            </div>
+          </div>
+          <div class="about-text">
+            <p class="about-intro">
+              Ingeniero Informático y <strong>Desarrollador Full-Stack</strong> con
+              <strong>4+ años de experiencia</strong> construyendo interfaces robustas y
+              soluciones completas de software.
+            </p>
+            <p>
+              Graduado de la <strong>Universidad de Oriente</strong> (Santiago de Cuba, 2022),
+              me especializo en el ecosistema Angular/TypeScript para el frontend, con sólido
+              conocimiento en Node.js, Express y bases de datos relacionales y NoSQL para el backend.
+            </p>
+            <p>
+              Me apasiona escribir código limpio, implementar patrones de diseño, y construir
+              aplicaciones escalables con pruebas unitarias rigurosas. Siempre en búsqueda de
+              aprender nuevas tecnologías y mejorar continuamente.
+            </p>
+            <div class="about-stats">
+              <div class="stat-item pixel-stat">
+                <span class="stat-number">4+</span>
+                <span class="stat-label">Años Exp.</span>
+              </div>
+              <div class="stat-item pixel-stat">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Proyectos</span>
+              </div>
+              <div class="stat-item pixel-stat">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Commits</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <h2 class="section-title pixel-title">
+        <span class="title-deco">⬥</span> Habilidades Técnicas <span class="title-deco">⬥</span>
+      </h2>
+      <div class="skills-grid">
+        <!-- Frontend -->
+        <div class="skill-category pixel-card" data-category="frontend">
+          <div class="category-header">
+            <span class="category-icon">🎮</span>
+            <h3>&lt;Frontend/&gt;</h3>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <span class="skill-name">Angular</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 95%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">React</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">React Native</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 80%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">TypeScript</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 92%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">JavaScript</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 90%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">HTML / CSS</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 95%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">SASS</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">TailwindCSS</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 88%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Bootstrap</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">PrimeNG</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 80%"><span class="bar-pixels"></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-category pixel-card" data-category="backend">
+          <div class="category-header">
+            <span class="category-icon">⚙️</span>
+            <h3>{Backend}</h3>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-item">
+              <span class="skill-name">Node.js</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 82%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Express</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 80%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">PostgreSQL</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 78%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">MongoDB</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 75%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">REST APIs</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
+            </div>
+            <div class="skill-item">
+              <span class="skill-name">Auth & Security</span>
+              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 72%"><span class="bar-pixels"></span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Methods -->
+        <div class="skill-category pixel-card" data-category="tools">
+          <div class="category-header">
+            <span class="category-icon">🛠️</span>
+            <h3>Herramientas & Métodos</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="pixel-tag">Git</span>
+            <span class="pixel-tag">GitHub</span>
+            <span class="pixel-tag">VS Code</span>
+            <span class="pixel-tag">Postman</span>
+            <span class="pixel-tag">OpenCloud</span>
+            <span class="pixel-tag">OpenCode</span>
+            <span class="pixel-tag">Claude Code</span>
+            <span class="pixel-tag">Antigravity</span>
+            <span class="pixel-tag">Uso y Dominio de IA</span>
+            <span class="pixel-tag">Desarrollo Ágil</span>
+            <span class="pixel-tag">Pruebas Unitarias</span>
+            <span class="pixel-tag">Akita (State Mgmt)</span>
+            <span class="pixel-tag">Patrones de Diseño</span>
+            <span class="pixel-tag">CI/CD</span>
+            <span class="pixel-tag">Docker</span>
+            <span class="pixel-tag">Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <h2 class="section-title pixel-title">
+        <span class="title-deco">⬥</span> Proyectos <span class="title-deco">⬥</span>
+      </h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card pixel-card">
+          <div class="project-preview">
+            <div class="pixel-screen">
+              <div class="screen-header">
+                <span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span>
+              </div>
+              <div class="screen-content project-visual-1">
+                <div class="pv-sidebar"></div>
+                <div class="pv-main">
+                  <div class="pv-header-bar"></div>
+                  <div class="pv-cards">
+                    <div class="pv-card"></div>
+                    <div class="pv-card"></div>
+                    <div class="pv-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">📊 Dashboard Analytics</h3>
+            <p class="project-desc">Panel de administración con gráficos interactivos, gestión de usuarios y reportes en tiempo real.</p>
+            <div class="project-tech">
+              <span class="pixel-tag small">Angular</span>
+              <span class="pixel-tag small">TypeScript</span>
+              <span class="pixel-tag small">PrimeNG</span>
+              <span class="pixel-tag small">Node.js</span>
+              <span class="pixel-tag small">PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="pixel-btn small" aria-label="Ver demo de Dashboard Analytics">▶ Demo</a>
+              <a href="#" class="pixel-btn small outline" aria-label="Ver código de Dashboard Analytics">{ } Código</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card pixel-card">
+          <div class="project-preview">
+            <div class="pixel-screen">
+              <div class="screen-header">
+                <span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span>
+              </div>
+              <div class="screen-content project-visual-2">
+                <div class="pv-nav"></div>
+                <div class="pv-hero-block">
+                  <div class="pv-text-lines">
+                    <div class="pv-line long"></div>
+                    <div class="pv-line medium"></div>
+                  </div>
+                  <div class="pv-cta-block"></div>
+                </div>
+                <div class="pv-grid-3">
+                  <div class="pv-grid-item"></div>
+                  <div class="pv-grid-item"></div>
+                  <div class="pv-grid-item"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">🛒 E-Commerce Platform</h3>
+            <p class="project-desc">Tienda online full-stack con carrito, pagos, panel de admin y gestión de inventario.</p>
+            <div class="project-tech">
+              <span class="pixel-tag small">Angular</span>
+              <span class="pixel-tag small">SASS</span>
+              <span class="pixel-tag small">Express</span>
+              <span class="pixel-tag small">MongoDB</span>
+              <span class="pixel-tag small">Stripe</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="pixel-btn small" aria-label="Ver demo de E-Commerce">▶ Demo</a>
+              <a href="#" class="pixel-btn small outline" aria-label="Ver código de E-Commerce">{ } Código</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card pixel-card">
+          <div class="project-preview">
+            <div class="pixel-screen">
+              <div class="screen-header">
+                <span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span>
+              </div>
+              <div class="screen-content project-visual-3">
+                <div class="pv-chat-list">
+                  <div class="pv-chat-item"></div>
+                  <div class="pv-chat-item active"></div>
+                  <div class="pv-chat-item"></div>
+                </div>
+                <div class="pv-chat-main">
+                  <div class="pv-msg left"></div>
+                  <div class="pv-msg right"></div>
+                  <div class="pv-msg left"></div>
+                  <div class="pv-input-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">💬 Real-Time Chat App</h3>
+            <p class="project-desc">Aplicación de chat en tiempo real con WebSockets, salas, notificaciones y emojis.</p>
+            <div class="project-tech">
+              <span class="pixel-tag small">Angular</span>
+              <span class="pixel-tag small">Socket.io</span>
+              <span class="pixel-tag small">Node.js</span>
+              <span class="pixel-tag small">MongoDB</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="pixel-btn small" aria-label="Ver demo de Chat App">▶ Demo</a>
+              <a href="#" class="pixel-btn small outline" aria-label="Ver código de Chat App">{ } Código</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card pixel-card">
+          <div class="project-preview">
+            <div class="pixel-screen">
+              <div class="screen-header">
+                <span class="screen-dot"></span><span class="screen-dot"></span><span class="screen-dot"></span>
+              </div>
+              <div class="screen-content project-visual-4">
+                <div class="pv-api-block">
+                  <div class="pv-method get">GET</div>
+                  <div class="pv-endpoint"></div>
+                </div>
+                <div class="pv-api-block">
+                  <div class="pv-method post">POST</div>
+                  <div class="pv-endpoint"></div>
+                </div>
+                <div class="pv-api-block">
+                  <div class="pv-method put">PUT</div>
+                  <div class="pv-endpoint"></div>
+                </div>
+                <div class="pv-json-preview">
+                  <div class="pv-line short"></div>
+                  <div class="pv-line medium"></div>
+                  <div class="pv-line short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">🔗 REST API Hub</h3>
+            <p class="project-desc">API RESTful documentada con autenticación JWT, rate limiting, validación y tests automatizados.</p>
+            <div class="project-tech">
+              <span class="pixel-tag small">Node.js</span>
+              <span class="pixel-tag small">Express</span>
+              <span class="pixel-tag small">PostgreSQL</span>
+              <span class="pixel-tag small">Jest</span>
+              <span class="pixel-tag small">Swagger</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="pixel-btn small" aria-label="Ver docs de REST API">📄 Docs</a>
+              <a href="#" class="pixel-btn small outline" aria-label="Ver código de REST API">{ } Código</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section id="experience" class="section experience-section">
+    <div class="container">
+      <h2 class="section-title pixel-title">
+        <span class="title-deco">⬥</span> Experiencia & Educación <span class="title-deco">⬥</span>
+      </h2>
+      <div class="timeline">
+        <div class="timeline-item pixel-card">
+          <div class="timeline-marker">
+            <span class="marker-icon">💼</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Desarrollador Front-end</h3>
+              <span class="timeline-company pixel-tag">Datys</span>
+            </div>
+            <span class="timeline-date">Diciembre 2022 — Presente</span>
+            <span class="timeline-location">📍 Santiago de Cuba, Cuba</span>
+            <ul class="timeline-details">
+              <li>Desarrollo, mantenimiento y optimización de interfaces de usuario con Angular, HTML, CSS, SASS, JavaScript y TypeScript.</li>
+              <li>Implementación de nuevas funcionalidades y componentes reutilizables.</li>
+              <li>Gestión del estado con Akita, garantizando experiencia consistente multiplataforma.</li>
+              <li>Aplicación de TailwindCSS y Bootstrap para diseño responsivo.</li>
+              <li>Colaboración con equipos de diseño y back-end para traducir requisitos de negocio en soluciones técnicas.</li>
+              <li>Ejecución rigurosa de pruebas unitarias y resolución eficiente de errores.</li>
+              <li>Implementación de patrones de diseño y control de versiones con Git/GitHub.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item pixel-card">
+          <div class="timeline-marker">
+            <span class="marker-icon">🎓</span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <h3>Ingeniero Informático</h3>
+              <span class="timeline-company pixel-tag">Universidad de Oriente</span>
+            </div>
+            <span class="timeline-date">Graduado: 2022</span>
+            <span class="timeline-location">📍 Santiago de Cuba, Cuba</span>
+            <p class="timeline-summary">Formación integral en ingeniería de software, algoritmos, estructuras de datos, bases de datos, redes y arquitectura de sistemas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <h2 class="section-title pixel-title">
+        <span class="title-deco">⬥</span> Contacto <span class="title-deco">⬥</span>
+      </h2>
+      <div class="contact-grid">
+        <div class="contact-terminal pixel-card">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">contact.sh</span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="t-prompt">$</span> <span class="t-cmd">echo $CONTACT_INFO</span></p>
+            <p class="t-output">&nbsp;</p>
+            <p class="t-output">📧 Email: <a href="mailto:ivarviking77@icloud.com">ivarviking77@icloud.com</a></p>
+            <p class="t-output">📱 Phone: <a href="tel:+5354080057">+53 54080057</a></p>
+            <p class="t-output">💼 LinkedIn: <a href="https://www.linkedin.com/in/alejandro-bravo-293578268" target="_blank" rel="noopener">alejandro-bravo</a></p>
+            <p class="t-output">🐙 GitHub: <a href="https://github.com/alejandrobravo" target="_blank" rel="noopener">alejandrobravo</a></p>
+            <p class="t-output">&nbsp;</p>
+            <p><span class="t-prompt">$</span> <span class="t-cmd">echo "¡Hablemos!"</span></p>
+            <p class="t-output">¡Hablemos! 🚀</p>
+            <p><span class="t-prompt">$</span> <span class="t-cursor pixel-blink">_</span></p>
+          </div>
+        </div>
+
+        <form class="contact-form pixel-card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <h3 class="form-title">📨 Enviar Mensaje</h3>
+          <div class="form-group">
+            <label for="name" class="pixel-label">Nombre:</label>
+            <input type="text" id="name" name="name" required class="pixel-input" autocomplete="name" placeholder="Tu nombre...">
+          </div>
+          <div class="form-group">
+            <label for="email" class="pixel-label">Email:</label>
+            <input type="email" id="email" name="email" required class="pixel-input" autocomplete="email" placeholder="tu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="message" class="pixel-label">Mensaje:</label>
+            <textarea id="message" name="message" required class="pixel-input pixel-textarea" rows="5" placeholder="Escribe tu mensaje..."></textarea>
+          </div>
+          <button type="submit" class="pixel-btn primary full-width">
+            <span class="btn-pixel-icon">▶</span> Enviar Mensaje
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="pixel-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="pixel-bracket">[</span>AB<span class="pixel-bracket">]</span>
+          <span class="footer-tagline">Crafted with pixels & passion</span>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:ivarviking77@icloud.com" aria-label="Email">📧</a>
+          <a href="https://www.linkedin.com/in/alejandro-bravo-293578268" target="_blank" rel="noopener" aria-label="LinkedIn">💼</a>
+          <a href="https://github.com/alejandrobravo" target="_blank" rel="noopener" aria-label="GitHub">🐙</a>
+        </div>
+        <p class="footer-copy">© 2024 Alejandro Bravo — Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
