@@ -6,7 +6,7 @@
   <!-- MANDATORY: Declare support for both light and dark themes -->
   <meta name="color-scheme" content="light dark">
   <title>Alejandro Bravo | Full-Stack Developer Portfolio</title>
-  <meta name="description" content="Portfolio of Alejandro Bravo — Full-Stack Developer with experience in Angular, React, React Native, Flutter, Android, TypeScript, Node.js and more.">
+  <meta name="description" content="Portfolio of Alejandro Bravo — Full-Stack Developer with experience in Angular, React, React Native, TypeScript, Node.js and more.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
@@ -193,6 +193,10 @@
             </p>
             <p data-i18n="about.p3">
               I love writing clean code, applying design patterns and building scalable
+              applications with rigorous unit testing. I am also deeply passionate about
+              <strong>game development</strong>, creating interactive worlds and mechanics
+              with <strong>Unity</strong> and <strong>Godot</strong>.
+            </p>
               applications with rigorous unit testing. Always looking to learn new
               technologies and keep improving.
             </p>
@@ -307,49 +311,6 @@
           </div>
         </div>
 
-        <!-- Mobile & Android -->
-        <div class="skill-category pixel-card" data-category="mobile">
-          <div class="category-header">
-            <span class="category-icon" aria-hidden="true">📱</span>
-            <h3 data-i18n="skills.mobile">Mobile &amp; Android</h3>
-          </div>
-          <div class="skill-bars">
-            <div class="skill-item">
-              <span class="skill-name">Flutter</span>
-              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Dart</span>
-              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Android (Kotlin / Java)</span>
-              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 75%"><span class="bar-pixels"></span></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">React Native</span>
-              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 80%"><span class="bar-pixels"></span></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Firebase</span>
-              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 75%"><span class="bar-pixels"></span></div></div>
-            </div>
-            <div class="skill-item">
-              <span class="skill-name">Material Design</span>
-              <div class="pixel-bar"><div class="pixel-bar-fill" style="--fill: 85%"><span class="bar-pixels"></span></div></div>
-            </div>
-          </div>
-          <div class="skill-tags">
-            <span class="pixel-tag">Android Studio</span>
-            <span class="pixel-tag">Gradle</span>
-            <span class="pixel-tag">APK / AAB</span>
-            <span class="pixel-tag" data-i18n="skills.signing">Keystore Signing</span>
-            <span class="pixel-tag">ProGuard / R8</span>
-            <span class="pixel-tag" data-i18n="skills.playstore">Play Store Publishing</span>
-            <span class="pixel-tag">Codemagic</span>
-          </div>
-        </div>
-
         <!-- Tools & Methods -->
         <div class="skill-category pixel-card" data-category="tools">
           <div class="category-header">
@@ -373,6 +334,24 @@
             <span class="pixel-tag">CI/CD</span>
             <span class="pixel-tag">Docker</span>
             <span class="pixel-tag">Linux</span>
+          </div>
+        </div>
+
+        <!-- Game Development -->
+        <div class="skill-category pixel-card" data-category="gamedev">
+          <div class="category-header">
+            <span class="category-icon">🕹️</span>
+            <h3 data-i18n="skills.gamedev">Game Development</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="pixel-tag">Unity</span>
+            <span class="pixel-tag">Godot</span>
+            <span class="pixel-tag">C#</span>
+            <span class="pixel-tag">GDScript</span>
+            <span class="pixel-tag">Pixel Art</span>
+            <span class="pixel-tag">Procedural Audio</span>
+            <span class="pixel-tag">URP / Shaders</span>
+            <span class="pixel-tag">Game Design</span>
           </div>
         </div>
       </div>
@@ -626,7 +605,7 @@
           </div>
         </div>
 
-        <form id="contact-form" class="contact-form pixel-card" action="https://formspree.io/f/mkjravbj" method="POST">
+        <form class="contact-form pixel-card" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
           <h3 class="form-title" data-i18n="form.title">📨 Send Message</h3>
           <div class="form-group">
             <label for="name" class="pixel-label" data-i18n="form.name">Name:</label>
@@ -640,7 +619,7 @@
             <label for="message" class="pixel-label" data-i18n="form.message">Message:</label>
             <textarea id="message" name="message" required class="pixel-input pixel-textarea" rows="5" data-i18n-placeholder="form.messagePh" placeholder="Write your message..."></textarea>
           </div>
-          <button type="submit" class="pixel-btn primary full-width" disabled>
+          <button type="submit" class="pixel-btn primary full-width">
             <span class="btn-pixel-icon" aria-hidden="true">▶</span> <span data-i18n="form.submit">Send Message</span>
           </button>
         </form>
@@ -665,8 +644,6 @@
       </div>
     </div>
   </footer>
-
-  <div id="toast-container" class="toast-container"></div>
 
   <script src="i18n.js"></script>
   <script src="script.js"></script>
